@@ -139,10 +139,12 @@ def describe_error(exc):
     return str(exc)
 
 
-def run(tokens, api, state, state_path, prompt=input, out=print):
+def run(tokens, api, state, state_path, prompt=input, out=print, should_stop=lambda: False):
     counts = {'redeemed': 0, 'ineligible': 0, 'errors': 0, 'skipped': 0}
     seen_tokens, seen_accounts = set(), set()
     for token in tokens:
+        if should_stop():
+            break
         token = token.strip()
         if not token:
             continue

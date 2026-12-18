@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 referral-state.json
 tokens.txt
+dashboard-tokens.txt
+.tokens-*
+.referral-*
